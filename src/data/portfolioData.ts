@@ -1,3 +1,10 @@
+import dhairStudioPreview from '../assets/images/dhair_studio_preview_1796996762770.jpg';
+import dhairWebsitePreview from '../assets/images/dhair_website_preview_1797006201358.jpg';
+import geoexplorerPreview from '../assets/images/geoexplorer_gis_preview_1796996762996.jpg';
+import grijanjePreview from '../assets/images/grijanje_app_preview_1796996764512.jpg';
+import makibabyPreview from '../assets/images/makibaby_cam_preview_1796996764753.jpg';
+import weatherPreview from '../assets/images/weather_app_preview_1796996764523.jpg';
+
 export type Language = 'sr' | 'en';
 export type ProjectCategory = 'all' | 'gis' | 'web-mobile' | 'utilities';
 
@@ -255,7 +262,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Turf.js mjerenje udaljenosti i površina poligona u realnom vremenu uz tabelu atributa sa sortiranjem i filtriranjem.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/GIS-Aplikacija',
-        previewImage: '/src/assets/images/geoexplorer_gis_preview_1796996762996.jpg',
+        previewImage: geoexplorerPreview,
         previewAlt:
           'Prikaz GeoExplorer web GIS aplikacije na laptopu sa interaktivnim slojevima mape, poligonima i panelom inspektora',
       },
@@ -292,7 +299,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Slanje podsjetnika za termine putem Viber, WhatsApp i SMS kanala.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/DhairStudioAplikacija',
-        previewImage: '/src/assets/images/dhair_studio_preview_1796996762770.jpg',
+        previewImage: dhairStudioPreview,
         previewAlt:
           "Prikaz D'Hair Studio web i Android aplikacije za zakazivanje termina na tabletu i telefonu u toplim krem i zlatnim tonovima",
       },
@@ -326,7 +333,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Galerija radova i sekcija kontakta sa integrisanim linkovima za lokaciju salona i društvene mreže.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/DhairStudio-Website',
-        previewImage: '/src/assets/images/dhair_website_preview_1797006201358.jpg',
+        previewImage: dhairWebsitePreview,
         previewAlt:
           'Prikaz D’Hair Studio BL web sajta na desktop ekranu u bijelim, krem i zlatnim tonovima sa naslovnom sekcijom i karticama usluga',
       },
@@ -363,7 +370,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Istorija sesija spavanja i notifikacije sa brzim akcijama na Androidu.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/MakiBaby-Cam',
-        previewImage: '/src/assets/images/makibaby_cam_preview_1796996764753.jpg',
+        previewImage: makibabyPreview,
         previewAlt:
           'Prikaz MakiBaby-Cam aplikacije na telefonu i smart TV-u sa prenosom kamere i indikatorima zvuka',
       },
@@ -395,7 +402,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Prikaz naziva grada i države, ikonica vremenskih prilika i temperatura u °C za naredne termine.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/weather-by-darkomarceta',
-        previewImage: '/src/assets/images/weather_app_preview_1796996764523.jpg',
+        previewImage: weatherPreview,
         previewAlt:
           'Prikaz Weather App web stranice u desktop pretraživaču sa digitalnim satom, pretragom i pet kartica prognoze',
       },
@@ -428,7 +435,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Tastatura prilagođena unosu decimalnih brojeva i brzo resetovanje polja.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/Grijanje',
-        previewImage: '/src/assets/images/grijanje_app_preview_1796996764512.jpg',
+        previewImage: grijanjePreview,
         previewAlt:
           'Prikaz mobilne aplikacije Grijanje na Android telefonu sa kalkulatorom potrošnje po satu i poljima za snagu i tarifu',
       },
@@ -668,7 +675,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Real-time Turf.js distance and polygon area measurement alongside a sortable, filterable Attribute Table.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/GIS-Aplikacija',
-        previewImage: '/src/assets/images/geoexplorer_gis_preview_1796996762996.jpg',
+        previewImage: geoexplorerPreview,
         previewAlt:
           'GeoExplorer web GIS application running on a laptop showing interactive dark map layers, spatial polygons, and inspector sidebar',
       },
@@ -705,7 +712,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Appointment reminder workflow integrating Viber, WhatsApp, and SMS messaging channels.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/DhairStudioAplikacija',
-        previewImage: '/src/assets/images/dhair_studio_preview_1796996762770.jpg',
+        previewImage: dhairStudioPreview,
         previewAlt:
           "D'Hair Studio web and Android salon booking interface displayed on a tablet and smartphone in warm ivory, blush, and gold tones",
       },
@@ -739,7 +746,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Visual gallery, salon story section, and direct contact & map directions integration.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/DhairStudio-Website',
-        previewImage: '/src/assets/images/dhair_website_preview_1797006201358.jpg',
+        previewImage: dhairWebsitePreview,
         previewAlt:
           'D’Hair Studio BL hair salon website displayed on a desktop screen in crisp white, cream, and gold tones with service cards',
       },
@@ -776,7 +783,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Sleep session history views and notification alert actions.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/MakiBaby-Cam',
-        previewImage: '/src/assets/images/makibaby_cam_preview_1796996764753.jpg',
+        previewImage: makibabyPreview,
         previewAlt:
           'MakiBaby-Cam smartphone and smart TV monitor displaying live nocturnal nursery camera stream and audio level meters',
       },
@@ -808,7 +815,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Displays city/country labels, weather condition icons, and 5-slot metric (°C) temperatures.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/weather-by-darkomarceta',
-        previewImage: '/src/assets/images/weather_app_preview_1796996764523.jpg',
+        previewImage: weatherPreview,
         previewAlt:
           'Weather App desktop browser view showing sunny wheat field backdrop, digital clock, city search, and five daily temperature cards',
       },
@@ -841,7 +848,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           'Mobile-optimized decimal keyboard input and instant reset action.',
         ],
         githubUrl: 'https://github.com/darkomarceta91/Grijanje',
-        previewImage: '/src/assets/images/grijanje_app_preview_1796996764512.jpg',
+        previewImage: grijanjePreview,
         previewAlt:
           'Grijanje Android smartphone calculator interface on a bright architectural desk showing teal energy consumption and tariff fields',
       },

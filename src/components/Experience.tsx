@@ -1,41 +1,37 @@
 import { useState } from 'react';
-import { EXPERIENCE_TIMELINE } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { PORTFOLIO_CONTENT } from '../data/portfolioData';
 
 export function Experience() {
+  const { language } = useLanguage();
+  const content = PORTFOLIO_CONTENT[language];
+  const copy = content.experienceSection;
+
   const [filter, setFilter] = useState<'all' | 'experience' | 'education'>('all');
 
   const entries =
     filter === 'all'
-      ? EXPERIENCE_TIMELINE
-      : EXPERIENCE_TIMELINE.filter((item) => item.type === filter);
+      ? content.timeline
+      : content.timeline.filter((item) => item.type === filter);
 
   return (
     <section id="experience" className="border-b border-slate-200/80 bg-[#F8FAFC] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#2563EB]">Background</p>
+            <p className="text-sm font-semibold text-[#2563EB]">{copy.kicker}</p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Experience &amp; Education
+              {copy.heading}
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Chronological record of frontend development roles, agency internships, freelance
-              projects, and geodesy education.
-            </p>
+            <p className="mt-3 text-base text-slate-600">{copy.subtitle}</p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter experience and education"
+            aria-label={copy.heading}
             className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 self-start md:self-auto"
           >
-            {(
-              [
-                { id: 'all', label: 'All' },
-                { id: 'experience', label: 'Experience' },
-                { id: 'education', label: 'Education' },
-              ] as const
-            ).map((tab) => (
+            {copy.filters.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -65,7 +61,7 @@ export function Experience() {
                   {entry.period}
                 </p>
                 <p className="mt-1 text-xs font-medium text-slate-500">
-                  {entry.type === 'education' ? 'Education' : 'Experience'}
+                  {entry.type === 'education' ? copy.educationLabel : copy.experienceLabel}
                 </p>
               </div>
 

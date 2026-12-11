@@ -1,56 +1,58 @@
 import { useState } from 'react';
-import { SKILL_GROUPS } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { PORTFOLIO_CONTENT } from '../data/portfolioData';
 
 export function Skills() {
-  const [selectedGroup, setSelectedGroup] = useState<string>('all');
+  const { language } = useLanguage();
+  const content = PORTFOLIO_CONTENT[language];
+  const copy = content.skillsSection;
+
+  const [selectedGroupId, setSelectedGroupId] = useState<string>('all');
 
   const visibleGroups =
-    selectedGroup === 'all'
-      ? SKILL_GROUPS
-      : SKILL_GROUPS.filter((g) => g.title === selectedGroup);
+    selectedGroupId === 'all'
+      ? content.skillGroups
+      : content.skillGroups.filter((g) => g.id === selectedGroupId);
 
   return (
     <section id="skills" className="border-b border-slate-200/80 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#2563EB]">Skills &amp; Craft</p>
+            <p className="text-sm font-semibold text-[#2563EB]">{copy.kicker}</p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Technical Skills
+              {copy.heading}
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Technologies and creative tools used across my web applications, GIS solutions, and
-              cross-platform projects.
-            </p>
+            <p className="mt-3 text-base text-slate-600">{copy.subtitle}</p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter skills by category"
+            aria-label={copy.heading}
             className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 self-start md:self-auto"
           >
             <button
               type="button"
               role="tab"
-              aria-selected={selectedGroup === 'all'}
-              onClick={() => setSelectedGroup('all')}
+              aria-selected={selectedGroupId === 'all'}
+              onClick={() => setSelectedGroupId('all')}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                selectedGroup === 'all'
+                selectedGroupId === 'all'
                   ? 'bg-[#2563EB] text-white'
                   : 'text-slate-600 hover:bg-white hover:text-slate-900'
               }`}
             >
-              All
+              {copy.allTab}
             </button>
-            {SKILL_GROUPS.map((group) => (
+            {content.skillGroups.map((group) => (
               <button
-                key={group.title}
+                key={group.id}
                 type="button"
                 role="tab"
-                aria-selected={selectedGroup === group.title}
-                onClick={() => setSelectedGroup(group.title)}
+                aria-selected={selectedGroupId === group.id}
+                onClick={() => setSelectedGroupId(group.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  selectedGroup === group.title
+                  selectedGroupId === group.id
                     ? 'bg-[#2563EB] text-white'
                     : 'text-slate-600 hover:bg-white hover:text-slate-900'
                 }`}
@@ -68,7 +70,7 @@ export function Skills() {
         >
           {visibleGroups.map((group) => (
             <div
-              key={group.title}
+              key={group.id}
               className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7 transition-colors hover:border-slate-300"
             >
               <h3 className="text-xl font-bold tracking-tight text-slate-900">

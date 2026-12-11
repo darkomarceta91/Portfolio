@@ -1,20 +1,18 @@
 import { useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github, Image as ImageIcon, MonitorPlay } from 'lucide-react';
-import { PROJECTS, ProjectCategory, ProjectItem } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { PORTFOLIO_CONTENT, ProjectCategory, ProjectItem } from '../data/portfolioData';
 import { ProjectVisual } from './ProjectVisual';
-
-const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'gis', label: 'GIS & Mapping' },
-  { id: 'web-mobile', label: 'Web & Mobile Apps' },
-  { id: 'utilities', label: 'Utilities' },
-];
 
 interface ProjectsProps {
   onOpenProject: (project: ProjectItem, mode?: 'preview' | 'interactive') => void;
 }
 
 export function Projects({ onOpenProject }: ProjectsProps) {
+  const { language } = useLanguage();
+  const content = PORTFOLIO_CONTENT[language];
+  const copy = content.projectsSection;
+
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [cardModes, setCardModes] = useState<Record<string, 'preview' | 'interactive'>>({});
 
@@ -26,8 +24,8 @@ export function Projects({ onOpenProject }: ProjectsProps) {
 
   const filteredProjects =
     activeCategory === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
+      ? content.projects
+      : content.projects.filter((project) => project.category === activeCategory);
 
   const featuredProject = filteredProjects.find((p) => p.featured);
   const secondaryProjects = filteredProjects.filter((p) => p.id !== featuredProject?.id);
@@ -37,22 +35,19 @@ export function Projects({ onOpenProject }: ProjectsProps) {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold text-[#2563EB]">Selected Work</p>
+            <p className="text-sm font-semibold text-[#2563EB]">{copy.kicker}</p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Featured Projects
+              {copy.heading}
             </h2>
-            <p className="mt-3 max-w-2xl text-base text-slate-600">
-              Explore visual showcases of my web applications and mobile services—or switch any
-              card to an interactive preview directly in the browser.
-            </p>
+            <p className="mt-3 max-w-2xl text-base text-slate-600">{copy.subtitle}</p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter projects by category"
+            aria-label={copy.heading}
             className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs self-start md:self-auto"
           >
-            {FILTER_TABS.map((tab) => {
+            {copy.filters.map((tab) => {
               const isActive = activeCategory === tab.id;
               return (
                 <button
@@ -109,7 +104,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                     </ul>
 
                     <div className="mt-6 border-t border-slate-200 pt-4">
-                      <p className="text-xs font-semibold text-slate-500">Verified Stack</p>
+                      <p className="text-xs font-semibold text-slate-500">{copy.verifiedStack}</p>
                       <p className="mt-1.5 text-sm font-medium text-slate-800">
                         {featuredProject.technologies.join(' · ')}
                       </p>
@@ -122,7 +117,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                       onClick={() => onOpenProject(featuredProject, getCardMode(featuredProject.id))}
                       className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#1D4ED8] transition-colors"
                     >
-                      <span>Project Details</span>
+                      <span>{copy.projectDetails}</span>
                     </button>
 
                     <a
@@ -132,7 +127,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                       className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 whitespace-nowrap shrink-0 hover:bg-slate-50 transition-colors"
                     >
                       <Github className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                      <span>GitHub</span>
+                      <span>{copy.githubLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                     </a>
                   </div>
@@ -151,7 +146,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                         }`}
                       >
                         <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Showcase View</span>
+                        <span>{copy.showcaseTab}</span>
                       </button>
                       <button
                         type="button"
@@ -163,7 +158,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                         }`}
                       >
                         <MonitorPlay className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
-                        <span>Interactive Demo</span>
+                        <span>{copy.interactiveTab}</span>
                       </button>
                     </div>
                   </div>
@@ -201,7 +196,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                           }`}
                         >
                           <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Showcase</span>
+                          <span>{copy.showcaseShort}</span>
                         </button>
                         <button
                           type="button"
@@ -213,7 +208,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                           }`}
                         >
                           <MonitorPlay className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
-                          <span>Interactive Demo</span>
+                          <span>{copy.interactiveTab}</span>
                         </button>
                       </div>
                     </div>
@@ -253,7 +248,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                         onClick={() => onOpenProject(project, mode)}
                         className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap shrink-0 hover:bg-slate-50 transition-colors"
                       >
-                        <span>Project Details</span>
+                        <span>{copy.projectDetails}</span>
                       </button>
 
                       <a
@@ -263,7 +258,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                         className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 whitespace-nowrap shrink-0 hover:text-[#2563EB] transition-colors"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>GitHub</span>
+                        <span>{copy.githubLabel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
 
@@ -275,7 +270,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
                           className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-[#2563EB] whitespace-nowrap shrink-0 hover:text-[#1D4ED8] transition-colors"
                         >
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Live Demo</span>
+                          <span>{copy.liveDemo}</span>
                         </a>
                       )}
                     </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Monitor, Moon, Music, Ruler, Sun, Volume2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { ProjectItem } from '../data/portfolioData';
 
 interface ProjectVisualProps {
@@ -58,13 +59,46 @@ export function ProjectVisual({
 }
 
 const GEO_CITIES = [
-  { name: 'Banja Luka', coords: '44.7722° N, 17.1910° E', elevation: '163 m', role: 'Regional Center', x: 112, y: 86 },
-  { name: 'Sarajevo', coords: '43.8563° N, 18.4131° E', elevation: '518 m', role: 'Capital', x: 188, y: 122 },
-  { name: 'Zagreb', coords: '45.8150° N, 15.9819° E', elevation: '122 m', role: 'Capital', x: 56, y: 42 },
-  { name: 'Belgrade', coords: '44.7866° N, 20.4489° E', elevation: '117 m', role: 'Capital', x: 282, y: 88 },
+  {
+    name: 'Banja Luka',
+    coords: '44.7722° N, 17.1910° E',
+    elevation: '163 m',
+    roleSr: 'Regionalni centar',
+    roleEn: 'Regional Center',
+    x: 112,
+    y: 86,
+  },
+  {
+    name: 'Sarajevo',
+    coords: '43.8563° N, 18.4131° E',
+    elevation: '518 m',
+    roleSr: 'Glavni grad',
+    roleEn: 'Capital',
+    x: 188,
+    y: 122,
+  },
+  {
+    name: 'Zagreb',
+    coords: '45.8150° N, 15.9819° E',
+    elevation: '122 m',
+    roleSr: 'Glavni grad',
+    roleEn: 'Capital',
+    x: 56,
+    y: 42,
+  },
+  {
+    name: 'Beograd',
+    coords: '44.7866° N, 20.4489° E',
+    elevation: '117 m',
+    roleSr: 'Glavni grad',
+    roleEn: 'Capital',
+    x: 282,
+    y: 88,
+  },
 ];
 
 function GeoExplorerInteractive() {
+  const { language } = useLanguage();
   const [basemap, setBasemap] = useState<'Streets' | 'Light' | 'Dark' | 'Satellite'>('Light');
   const [selectedCity, setSelectedCity] = useState(GEO_CITIES[0]);
   const [measureOn, setMeasureOn] = useState(true);
@@ -108,7 +142,15 @@ function GeoExplorerInteractive() {
           }`}
         >
           <Ruler className="h-3 w-3" aria-hidden="true" />
-          <span>{measureOn ? 'Turf Measure: On' : 'Turf Measure: Off'}</span>
+          <span>
+            {language === 'sr'
+              ? measureOn
+                ? 'Turf mjerenje: Uklj.'
+                : 'Turf mjerenje: Isklj.'
+              : measureOn
+              ? 'Turf Measure: On'
+              : 'Turf Measure: Off'}
+          </span>
         </button>
       </div>
 
@@ -179,10 +221,10 @@ function GeoExplorerInteractive() {
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-700">
         <span className="font-semibold text-slate-900">
-          {selectedCity.name} · {selectedCity.role}
+          {selectedCity.name} · {language === 'sr' ? selectedCity.roleSr : selectedCity.roleEn}
         </span>
         <span className="font-mono text-slate-500 tabular-nums">
-          {selectedCity.coords} · Elev {selectedCity.elevation}
+          {selectedCity.coords} · {language === 'sr' ? 'Nadm. vis.' : 'Elev'} {selectedCity.elevation}
         </span>
       </div>
     </div>
@@ -190,6 +232,7 @@ function GeoExplorerInteractive() {
 }
 
 function DHairInteractive() {
+  const { language } = useLanguage();
   const [tab, setTab] = useState<'schedule' | 'formula' | 'checkout'>('schedule');
 
   return (
@@ -199,9 +242,9 @@ function DHairInteractive() {
         <div className="flex items-center gap-1">
           {(
             [
-              { id: 'schedule', label: 'Today' },
-              { id: 'formula', label: 'Color Formula' },
-              { id: 'checkout', label: 'Checkout' },
+              { id: 'schedule', label: language === 'sr' ? 'Danas' : 'Today' },
+              { id: 'formula', label: language === 'sr' ? 'Formula boje' : 'Color Formula' },
+              { id: 'checkout', label: language === 'sr' ? 'Naplata' : 'Checkout' },
             ] as const
           ).map((item) => (
             <button
@@ -224,44 +267,73 @@ function DHairInteractive() {
         <div className="space-y-2 text-xs">
           <div className="flex items-center justify-between rounded-lg bg-white p-2.5 border border-[#EDE6DC]">
             <div>
-              <p className="font-semibold">10:00 · Balayage &amp; Styling</p>
-              <p className="text-[11px] text-[#6E655F]">Status: Confirmed · 120 min</p>
+              <p className="font-semibold">
+                {language === 'sr' ? '10:00 · Balayage i feniranje' : '10:00 · Balayage & Styling'}
+              </p>
+              <p className="text-[11px] text-[#6E655F]">
+                {language === 'sr' ? 'Status: Potvrđeno · 120 min' : 'Status: Confirmed · 120 min'}
+              </p>
             </div>
             <span className="text-[11px] font-medium text-[#B5915B]">Web + Android Sync</span>
           </div>
           <div className="flex items-center justify-between rounded-lg bg-white p-2.5 border border-[#EDE6DC]">
             <div>
-              <p className="font-semibold">13:30 · Color Touch-Up</p>
-              <p className="text-[11px] text-[#6E655F]">Reminder channel: Viber · 90 min</p>
+              <p className="font-semibold">
+                {language === 'sr' ? '13:30 · Farbanje izrastka' : '13:30 · Color Touch-Up'}
+              </p>
+              <p className="text-[11px] text-[#6E655F]">
+                {language === 'sr' ? 'Podsjetnik: Viber · 90 min' : 'Reminder channel: Viber · 90 min'}
+              </p>
             </div>
-            <span className="text-[11px] font-medium text-[#C4797F]">Scheduled</span>
+            <span className="text-[11px] font-medium text-[#C4797F]">
+              {language === 'sr' ? 'Zakazano' : 'Scheduled'}
+            </span>
           </div>
         </div>
       )}
 
       {tab === 'formula' && (
         <div className="rounded-lg bg-white p-3 border border-[#EDE6DC] text-xs space-y-1.5">
-          <p className="font-semibold text-[#221F1D]">Sample Treatment Record</p>
-          <p className="text-[#6E655F]">Color Code: 8.1 Ash Blonde · Ratio 1:1.5</p>
-          <p className="text-[#6E655F]">Developer: 6% (20 Vol) · Time: 35 min</p>
+          <p className="font-semibold text-[#221F1D]">
+            {language === 'sr' ? 'Primjer evidencije tretmana' : 'Sample Treatment Record'}
+          </p>
+          <p className="text-[#6E655F]">
+            {language === 'sr'
+              ? 'Šifra boje: 8.1 Pepeljasto plava · Omjer 1:1.5'
+              : 'Color Code: 8.1 Ash Blonde · Ratio 1:1.5'}
+          </p>
+          <p className="text-[#6E655F]">
+            {language === 'sr'
+              ? 'Hidrogen: 6% (20 Vol) · Vrijeme: 35 min'
+              : 'Developer: 6% (20 Vol) · Time: 35 min'}
+          </p>
         </div>
       )}
 
       {tab === 'checkout' && (
         <div className="rounded-lg bg-white p-3 border border-[#EDE6DC] text-xs space-y-1.5">
-          <p className="font-semibold text-[#221F1D]">Payment &amp; Inventory Tracking</p>
-          <p className="text-[#6E655F]">Supports Cash / Card, partial payments, and automatic dye stock deduction in Firestore.</p>
+          <p className="font-semibold text-[#221F1D]">
+            {language === 'sr' ? 'Naplata i praćenje zaliha' : 'Payment & Inventory Tracking'}
+          </p>
+          <p className="text-[#6E655F]">
+            {language === 'sr'
+              ? 'Podrška za gotovinu, karticu, djelimična plaćanja i automatski otpis utrošenih materijala u Firestore bazi.'
+              : 'Supports Cash / Card, partial payments, and automatic dye stock deduction in Firestore.'}
+          </p>
         </div>
       )}
 
       <p className="text-[11px] text-[#6E655F]">
-        Interactive UI preview · React PWA + Kotlin Jetpack Compose
+        {language === 'sr'
+          ? 'Interaktivni pregled · React PWA + Kotlin Jetpack Compose'
+          : 'Interactive UI preview · React PWA + Kotlin Jetpack Compose'}
       </p>
     </div>
   );
 }
 
 function MakiBabyInteractive() {
+  const { language } = useLanguage();
   const [role, setRole] = useState<'camera' | 'parent' | 'tv'>('parent');
   const [audioWatch, setAudioWatch] = useState(true);
   const [nightVision, setNightVision] = useState(false);
@@ -274,8 +346,8 @@ function MakiBabyInteractive() {
         <div className="flex items-center gap-1">
           {(
             [
-              { id: 'camera', label: 'Camera' },
-              { id: 'parent', label: 'Parent Mobile' },
+              { id: 'camera', label: language === 'sr' ? 'Kamera' : 'Camera' },
+              { id: 'parent', label: language === 'sr' ? 'Roditelj' : 'Parent Mobile' },
               { id: 'tv', label: 'Android TV' },
             ] as const
           ).map((item) => (
@@ -298,20 +370,33 @@ function MakiBabyInteractive() {
       <div className="flex-1 rounded-lg border border-slate-700/80 bg-[#0F2342] p-3 text-xs flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="font-semibold text-white">
-            {role === 'camera' && 'Baby Camera Foreground Service'}
-            {role === 'parent' && 'Parent WebRTC Monitor'}
-            {role === 'tv' && 'Android TV / Cast Receiver'}
+            {role === 'camera' &&
+              (language === 'sr'
+                ? 'Servis kamere u pozadini'
+                : 'Baby Camera Foreground Service')}
+            {role === 'parent' &&
+              (language === 'sr' ? 'Roditeljski WebRTC nadzor' : 'Parent WebRTC Monitor')}
+            {role === 'tv' &&
+              (language === 'sr'
+                ? 'Android TV / Cast prijemnik'
+                : 'Android TV / Cast Receiver')}
           </span>
-          <span className="text-[11px] font-mono text-blue-300">QR Paired · WebRTC</span>
+          <span className="text-[11px] font-mono text-blue-300">QR · WebRTC</span>
         </div>
 
         <p className="my-2 text-[11px] text-slate-300">
           {role === 'camera' &&
-            'Streams live video/audio while running AudioSoundDetector, MotionDetector, and NightVisionProcessor.'}
+            (language === 'sr'
+              ? 'Prenosi sliku i zvuk uživo dok rade AudioSoundDetector, MotionDetector i NightVisionProcessor.'
+              : 'Streams live video/audio while running AudioSoundDetector, MotionDetector, and NightVisionProcessor.')}
           {role === 'parent' &&
-            'Receives live stream, real-time sound/motion notifications, and Room sleep session history.'}
+            (language === 'sr'
+              ? 'Prima prenos uživo, obavještenja za zvuk/pokret i istoriju spavanja iz Room baze.'
+              : 'Receives live stream, real-time sound/motion notifications, and Room sleep session history.')}
           {role === 'tv' &&
-            'Displays full-screen nursery monitor stream on Android TV flavor or Cast receiver.'}
+            (language === 'sr'
+              ? 'Prikazuje prenos kamere preko cijelog ekrana na Android TV uređaju ili Cast prijemniku.'
+              : 'Displays full-screen nursery monitor stream on Android TV flavor or Cast receiver.')}
         </p>
 
         <div className="flex flex-wrap gap-1.5">
@@ -323,7 +408,11 @@ function MakiBabyInteractive() {
             }`}
           >
             <Volume2 className="h-3 w-3" aria-hidden="true" />
-            <span>Audio Alert: {audioWatch ? 'On' : 'Off'}</span>
+            <span>
+              {language === 'sr'
+                ? `Zvuk: ${audioWatch ? 'Uklj.' : 'Isklj.'}`
+                : `Audio Alert: ${audioWatch ? 'On' : 'Off'}`}
+            </span>
           </button>
 
           <button
@@ -334,7 +423,11 @@ function MakiBabyInteractive() {
             }`}
           >
             <Moon className="h-3 w-3" aria-hidden="true" />
-            <span>Night Vision: {nightVision ? 'On' : 'Off'}</span>
+            <span>
+              {language === 'sr'
+                ? `Noćni vid: ${nightVision ? 'Uklj.' : 'Isklj.'}`
+                : `Night Vision: ${nightVision ? 'On' : 'Off'}`}
+            </span>
           </button>
 
           <button
@@ -345,14 +438,22 @@ function MakiBabyInteractive() {
             }`}
           >
             <Music className="h-3 w-3" aria-hidden="true" />
-            <span>Lullaby: {lullaby ? 'Playing' : 'Off'}</span>
+            <span>
+              {language === 'sr'
+                ? `Uspavanka: ${lullaby ? 'Svira' : 'Isklj.'}`
+                : `Lullaby: ${lullaby ? 'Playing' : 'Off'}`}
+            </span>
           </button>
         </div>
       </div>
 
       <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
         <Monitor className="h-3.5 w-3.5 text-blue-300" aria-hidden="true" />
-        <span>WebSocket Signaling + Kotlin Mobile &amp; TV</span>
+        <span>
+          {language === 'sr'
+            ? 'WebSocket signalizacija + Kotlin Mobile & TV'
+            : 'WebSocket Signaling + Kotlin Mobile & TV'}
+        </span>
       </div>
     </div>
   );
@@ -362,13 +463,15 @@ const WEATHER_SAMPLE = {
   'Banja Luka': { country: 'BA', temps: ['18°', '19°', '16°', '15°', '20°'] },
   Sarajevo: { country: 'BA', temps: ['15°', '16°', '13°', '14°', '17°'] },
   Zagreb: { country: 'HR', temps: ['17°', '18°', '17°', '16°', '19°'] },
-  Belgrade: { country: 'RS', temps: ['19°', '20°', '18°', '17°', '21°'] },
+  Beograd: { country: 'RS', temps: ['19°', '20°', '18°', '17°', '21°'] },
 };
 
 function WeatherInteractive() {
+  const { language } = useLanguage();
   const [city, setCity] = useState<keyof typeof WEATHER_SAMPLE>('Banja Luka');
   const current = WEATHER_SAMPLE[city];
-  const labels = ['TODAY', 'TUE', 'WED', 'THU', 'FRI'];
+  const labels =
+    language === 'sr' ? ['DANAS', 'UTO', 'SRI', 'ČET', 'PET'] : ['TODAY', 'TUE', 'WED', 'THU', 'FRI'];
 
   return (
     <div className="flex h-full flex-col justify-between rounded-lg bg-gradient-to-b from-[#1D4ED8] via-[#2563EB] to-[#CA8A04]/85 p-3.5 text-white">
@@ -377,7 +480,11 @@ function WeatherInteractive() {
           <p className="text-sm font-bold">
             {city}, {current.country}
           </p>
-          <p className="text-[11px] text-blue-100">Vanilla JS · OpenWeatherMap Preview</p>
+          <p className="text-[11px] text-blue-100">
+            {language === 'sr'
+              ? 'Čisti JS · OpenWeatherMap prikaz'
+              : 'Vanilla JS · OpenWeatherMap Preview'}
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-1">
@@ -386,7 +493,7 @@ function WeatherInteractive() {
               key={name}
               type="button"
               onClick={() => setCity(name)}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 city === name
                   ? 'bg-white text-slate-900'
                   : 'bg-white/20 text-white hover:bg-white/30'
@@ -417,6 +524,7 @@ function WeatherInteractive() {
 }
 
 function GrijanjeInteractive() {
+  const { language } = useLanguage();
   const [powerKw, setPowerKw] = useState('5.0');
   const [priceMwh, setPriceMwh] = useState('155');
 
@@ -430,13 +538,17 @@ function GrijanjeInteractive() {
       <div className="rounded-xl bg-[#0F6E6E] p-3 text-white">
         <div className="flex items-baseline justify-between gap-2">
           <div>
-            <p className="text-[11px] text-teal-100">Potrošnja po satu</p>
+            <p className="text-[11px] text-teal-100">
+              {language === 'sr' ? 'Potrošnja po satu' : 'Hourly cost'}
+            </p>
             <p className="font-mono text-2xl font-bold tabular-nums">
               {hourly.toFixed(2).replace('.', ',')} <span className="text-sm font-medium">KM / h</span>
             </p>
           </div>
           <div className="text-right">
-            <p className="text-[11px] text-teal-100">Za 24 sata</p>
+            <p className="text-[11px] text-teal-100">
+              {language === 'sr' ? 'Za 24 sata' : '24-hour total'}
+            </p>
             <p className="font-mono text-sm font-semibold tabular-nums">
               {daily.toFixed(2).replace('.', ',')} KM
             </p>
@@ -446,7 +558,9 @@ function GrijanjeInteractive() {
 
       <div className="grid grid-cols-2 gap-2">
         <label className="rounded-lg border border-[#C9D6DA] bg-white p-2 text-xs">
-          <span className="block text-[10px] text-[#5B6F75]">Snaga (kW)</span>
+          <span className="block text-[10px] text-[#5B6F75]">
+            {language === 'sr' ? 'Snaga (kW)' : 'Power (kW)'}
+          </span>
           <input
             type="number"
             step="0.5"
@@ -458,7 +572,9 @@ function GrijanjeInteractive() {
         </label>
 
         <label className="rounded-lg border border-[#C9D6DA] bg-white p-2 text-xs">
-          <span className="block text-[10px] text-[#5B6F75]">Cijena 1 MWh (KM)</span>
+          <span className="block text-[10px] text-[#5B6F75]">
+            {language === 'sr' ? 'Cijena 1 MWh (KM)' : '1 MWh price (KM)'}
+          </span>
           <input
             type="number"
             step="1"

@@ -13,19 +13,28 @@ import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { ProjectItem } from './data/portfolioData';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { PORTFOLIO_CONTENT, ProjectItem } from './data/portfolioData';
 
-export default function App() {
+function PortfolioShell() {
+  const { language } = useLanguage();
+  const content = PORTFOLIO_CONTENT[language];
+
   const [modalState, setModalState] = useState<{
-    project: ProjectItem | null;
+    projectId: string | null;
     mode: 'preview' | 'interactive';
-  }>({ project: null, mode: 'preview' });
+  }>({ projectId: null, mode: 'preview' });
+
+  const activeProject =
+    modalState.projectId
+      ? content.projects.find((p) => p.id === modalState.projectId) || null
+      : null;
 
   const openProjectModal = (
     project: ProjectItem,
     mode: 'preview' | 'interactive' = 'preview'
   ) => {
-    setModalState({ project, mode });
+    setModalState({ projectId: project.id, mode });
   };
 
   return (
@@ -34,7 +43,7 @@ export default function App() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
-        Skip to main content
+        {content.nav.skipToContent}
       </a>
 
       <Navbar />
@@ -51,10 +60,18 @@ export default function App() {
       <Footer />
 
       <ProjectModal
-        project={modalState.project}
+        project={activeProject}
         initialMode={modalState.mode}
-        onClose={() => setModalState({ project: null, mode: 'preview' })}
+        onClose={() => setModalState({ projectId: null, mode: 'preview' })}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioShell />
+    </LanguageProvider>
   );
 }

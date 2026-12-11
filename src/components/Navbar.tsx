@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
-
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
+import { PORTFOLIO_CONTENT } from '../data/portfolioData';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { language, setLanguage } = useLanguage();
+  const content = PORTFOLIO_CONTENT[language];
+
+  const navLinks = [
+    { label: content.nav.about, href: '#about' },
+    { label: content.nav.projects, href: '#projects' },
+    { label: content.nav.skills, href: '#skills' },
+    { label: content.nav.experience, href: '#experience' },
+    { label: content.nav.contact, href: '#contact' },
+  ];
 
   const handleNavClick = () => {
     setMobileOpen(false);
@@ -24,14 +27,14 @@ export function Navbar() {
           href="#top"
           className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-[#2563EB] transition-colors"
         >
-          {PERSONAL_INFO.name}
+          {content.personal.name}
         </a>
 
         <nav
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
         >
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -47,7 +50,7 @@ export function Navbar() {
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#1D4ED8] transition-colors"
           >
-            Contact Me
+            {content.nav.contactCta}
           </a>
 
           <button
@@ -55,7 +58,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? content.nav.closeMenu : content.nav.openMenu}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -70,7 +73,7 @@ export function Navbar() {
           className="border-t border-slate-200 bg-white px-6 py-4 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -80,12 +83,43 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+
+            <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-3">
+              <span className="text-xs font-medium text-slate-500">
+                {content.nav.languageLabel}
+              </span>
+              <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('sr')}
+                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                    language === 'sr'
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  SR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                    language === 'en'
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+            </div>
+
             <a
               href="#contact"
               onClick={handleNavClick}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors sm:hidden"
+              className="mt-3 inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors sm:hidden"
             >
-              Contact Me
+              {content.nav.contactCta}
             </a>
           </div>
         </nav>

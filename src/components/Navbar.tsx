@@ -21,11 +21,11 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6 sm:py-4">
         <a
           href="#top"
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-[#2563EB] transition-colors"
+          className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-[#2563EB] transition-colors sm:text-lg"
         >
           {content.personal.name}
         </a>
@@ -45,7 +45,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#1D4ED8] transition-colors"
@@ -59,7 +59,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? content.nav.closeMenu : content.nav.openMenu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -70,7 +70,7 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile Navigation"
-          className="border-t border-slate-200 bg-white px-6 py-4 md:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-4 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
@@ -78,7 +78,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={handleNavClick}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               >
                 {link.label}
               </a>
@@ -92,7 +92,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setLanguage('sr')}
-                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                     language === 'sr'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600'
@@ -103,7 +103,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setLanguage('en')}
-                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                     language === 'en'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600'
@@ -117,7 +117,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={handleNavClick}
-              className="mt-3 inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors sm:hidden"
+              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors sm:hidden"
             >
               {content.nav.contactCta}
             </a>

@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
@@ -12,6 +13,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { Projects } from './components/Projects';
+import { SectionMarquee } from './components/SectionMarquee';
 import { Skills } from './components/Skills';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { PORTFOLIO_CONTENT, ProjectItem } from './data/portfolioData';
@@ -20,21 +22,14 @@ function PortfolioShell() {
   const { language } = useLanguage();
   const content = PORTFOLIO_CONTENT[language];
 
-  const [modalState, setModalState] = useState<{
-    projectId: string | null;
-    mode: 'preview' | 'interactive';
-  }>({ projectId: null, mode: 'preview' });
+  const [modalProjectId, setModalProjectId] = useState<string | null>(null);
 
-  const activeProject =
-    modalState.projectId
-      ? content.projects.find((p) => p.id === modalState.projectId) || null
-      : null;
+  const activeProject = modalProjectId
+    ? content.projects.find((p) => p.id === modalProjectId) || null
+    : null;
 
-  const openProjectModal = (
-    project: ProjectItem,
-    mode: 'preview' | 'interactive' = 'preview'
-  ) => {
-    setModalState({ projectId: project.id, mode });
+  const openProjectModal = (project: ProjectItem) => {
+    setModalProjectId(project.id);
   };
 
   return (
@@ -49,7 +44,8 @@ function PortfolioShell() {
       <Navbar />
 
       <main id="main-content">
-        <Hero onSelectProject={(project) => openProjectModal(project, 'interactive')} />
+        <Hero onSelectProject={openProjectModal} />
+        <SectionMarquee />
         <About />
         <Projects onOpenProject={openProjectModal} />
         <Skills />
@@ -61,8 +57,7 @@ function PortfolioShell() {
 
       <ProjectModal
         project={activeProject}
-        initialMode={modalState.mode}
-        onClose={() => setModalState({ projectId: null, mode: 'preview' })}
+        onClose={() => setModalProjectId(null)}
       />
     </div>
   );
@@ -70,8 +65,10 @@ function PortfolioShell() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <PortfolioShell />
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <PortfolioShell />
+      </LanguageProvider>
+    </MotionConfig>
   );
 }

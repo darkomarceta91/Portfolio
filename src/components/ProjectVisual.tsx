@@ -1,589 +1,513 @@
-import { useState } from 'react';
-import { Monitor, Moon, Music, Ruler, Sun, Volume2 } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import {
+  CalendarDays,
+  Camera,
+  CloudSun,
+  Compass,
+  Layers,
+  MapPin,
+  Plus,
+  QrCode,
+  Ruler,
+  Scissors,
+  Search,
+  Smartphone,
+  Sparkles,
+  Sun,
+  Users,
+} from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 
 interface ProjectVisualProps {
   project: ProjectItem;
-  mode: 'preview' | 'interactive';
   compact?: boolean;
   onImageClick?: () => void;
 }
 
 export function ProjectVisual({
   project,
-  mode,
   compact = false,
   onImageClick,
 }: ProjectVisualProps) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const heightClass = compact ? 'h-56 sm:h-64' : 'h-64 sm:h-80 lg:h-full lg:min-h-[340px]';
-
-  if (mode === 'interactive') {
-    return (
-      <div
-        className={`flex w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3.5 ${heightClass}`}
-      >
-        {project.id === 'geoexplorer' && <GeoExplorerInteractive />}
-        {project.id === 'dhair-studio' && <DHairInteractive />}
-        {project.id === 'makibaby-cam' && <MakiBabyInteractive />}
-        {project.id === 'weather-app' && <WeatherInteractive />}
-        {project.id === 'grijanje' && <GrijanjeInteractive />}
-      </div>
-    );
-  }
+  const heightClass = compact
+    ? 'h-56 sm:h-64'
+    : 'h-64 sm:h-80 lg:h-full lg:min-h-[360px]';
 
   return (
     <div
       onClick={onImageClick}
-      className={`group relative w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 ${heightClass} ${
-        onImageClick ? 'cursor-pointer' : ''
+      className={`group relative w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs transition-all duration-200 ${heightClass} ${
+        onImageClick ? 'cursor-pointer hover:border-slate-300 hover:shadow-md' : ''
       }`}
+      aria-label={project.previewAlt}
     >
-      {!imgFailed ? (
-        <img
-          src={project.previewImage}
-          alt={project.previewAlt}
-          referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-blue-50 p-6 text-center">
-          <p className="text-base font-semibold text-slate-800">{project.title}</p>
-          <p className="mt-1 text-xs text-slate-500">{project.subtitle}</p>
-        </div>
-      )}
+      {project.id === 'geoexplorer' && <GeoExplorerHomeScreen />}
+      {project.id === 'dhair-studio' && <DHairAppHomeScreen />}
+      {project.id === 'dhair-website' && <DHairWebsiteHomeScreen />}
+      {project.id === 'makibaby-cam' && <MakiBabyHomeScreen />}
+      {project.id === 'weather-app' && <WeatherHomeScreen />}
+      {project.id === 'grijanje' && <GrijanjeHomeScreen />}
     </div>
   );
 }
 
-const GEO_CITIES = [
-  {
-    name: 'Banja Luka',
-    coords: '44.7722° N, 17.1910° E',
-    elevation: '163 m',
-    roleSr: 'Regionalni centar',
-    roleEn: 'Regional Center',
-    x: 112,
-    y: 86,
-  },
-  {
-    name: 'Sarajevo',
-    coords: '43.8563° N, 18.4131° E',
-    elevation: '518 m',
-    roleSr: 'Glavni grad',
-    roleEn: 'Capital',
-    x: 188,
-    y: 122,
-  },
-  {
-    name: 'Zagreb',
-    coords: '45.8150° N, 15.9819° E',
-    elevation: '122 m',
-    roleSr: 'Glavni grad',
-    roleEn: 'Capital',
-    x: 56,
-    y: 42,
-  },
-  {
-    name: 'Beograd',
-    coords: '44.7866° N, 20.4489° E',
-    elevation: '117 m',
-    roleSr: 'Glavni grad',
-    roleEn: 'Capital',
-    x: 282,
-    y: 88,
-  },
-];
-
-function GeoExplorerInteractive() {
-  const { language } = useLanguage();
-  const [basemap, setBasemap] = useState<'Streets' | 'Light' | 'Dark' | 'Satellite'>('Light');
-  const [selectedCity, setSelectedCity] = useState(GEO_CITIES[0]);
-  const [measureOn, setMeasureOn] = useState(true);
-
-  const mapBg =
-    basemap === 'Dark'
-      ? 'bg-[#0F172A] text-slate-100 border-slate-700'
-      : basemap === 'Satellite'
-      ? 'bg-[#1E293B] text-slate-100 border-slate-700'
-      : basemap === 'Streets'
-      ? 'bg-[#EFF6FF] text-slate-900 border-blue-200'
-      : 'bg-white text-slate-900 border-slate-200';
-
+function BrowserChrome({ url, children }: { url: string; children: React.ReactNode }) {
   return (
-    <div className="flex h-full flex-col justify-between gap-2.5 text-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1">
-          {(['Light', 'Streets', 'Dark', 'Satellite'] as const).map((style) => (
-            <button
-              key={style}
-              type="button"
-              onClick={() => setBasemap(style)}
-              className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
-                basemap === style
-                  ? 'bg-[#2563EB] text-white'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900'
-              }`}
-            >
-              {style}
-            </button>
-          ))}
+    <div className="flex h-full w-full flex-col overflow-hidden bg-white">
+      <div className="flex h-7 shrink-0 items-center justify-between border-b border-slate-200 bg-slate-100/90 px-2.5 sm:px-3">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-slate-300" />
+          <span className="h-2 w-2 rounded-full bg-slate-300" />
+          <span className="h-2 w-2 rounded-full bg-slate-300" />
+        </div>
+        <span className="truncate rounded border border-slate-200/80 bg-white px-2 py-0.5 font-mono text-[9.5px] text-slate-500 max-w-[70%] sm:px-2.5 sm:text-[10px]">
+          {url}
+        </span>
+        <span className="w-4 sm:w-6" aria-hidden="true" />
+      </div>
+      <div className="relative flex-1 overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+function GeoExplorerHomeScreen() {
+  return (
+    <BrowserChrome url="geoexplorer · GIS Workspace">
+      <div className="flex h-full flex-col bg-[#0b111b] text-[#f1f5f9] select-none">
+        {/* TopBar */}
+        <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-[#111927] px-2.5 text-[10.5px] sm:px-3 sm:text-[11px]">
+          <div className="flex items-center gap-1.5 font-semibold shrink-0 sm:gap-2">
+            <Compass className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
+            <span>GeoExplorer</span>
+            <span className="ml-2 hidden sm:inline text-[10px] font-normal text-[#38bdf8]">
+              Workspace
+            </span>
+            <span className="hidden sm:inline text-[10px] font-normal text-slate-400">
+              Guide
+            </span>
+          </div>
+          <div className="flex min-w-0 items-center gap-1.5 rounded border border-slate-700 bg-[#0b111b] px-2 py-0.5 text-[9.5px] text-slate-400 sm:text-[10px]">
+            <Search className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Search location...</span>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMeasureOn((prev) => !prev)}
-          className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
-            measureOn
-              ? 'bg-blue-100 text-[#1D4ED8]'
-              : 'bg-white text-slate-600 border border-slate-200'
-          }`}
-        >
-          <Ruler className="h-3 w-3" aria-hidden="true" />
-          <span>
-            {language === 'sr'
-              ? measureOn
-                ? 'Turf mjerenje: Uklj.'
-                : 'Turf mjerenje: Isklj.'
-              : measureOn
-              ? 'Turf Measure: On'
-              : 'Turf Measure: Off'}
-          </span>
-        </button>
-      </div>
+        {/* Main 3-panel GIS workspace */}
+        <div className="grid flex-1 grid-cols-12 overflow-hidden">
+          {/* Left LayerPanel */}
+          <div className="col-span-5 border-r border-slate-800 bg-[#111927] p-2 text-[9.5px] sm:col-span-3 sm:p-2.5 sm:text-[10px]">
+            <div className="flex items-center justify-between font-semibold text-slate-200">
+              <span className="inline-flex items-center gap-1">
+                <Layers className="h-3 w-3 text-[#38bdf8]" aria-hidden="true" />
+                Layers
+              </span>
+              <span className="text-[#38bdf8]">+ New</span>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              <div className="flex items-center justify-between gap-1 rounded border border-slate-700/60 bg-[#172234] px-1.5 py-1 sm:px-2">
+                <span className="flex items-center gap-1.5 truncate">
+                  <span className="h-2 w-2 shrink-0 rounded-xs bg-[#38bdf8]" />
+                  <span className="truncate">Cities</span>
+                </span>
+                <span className="text-[8.5px] text-slate-400 shrink-0">Pt</span>
+              </div>
+              <div className="flex items-center justify-between gap-1 rounded bg-[#172234]/60 px-1.5 py-1 sm:px-2">
+                <span className="flex items-center gap-1.5 truncate text-slate-300">
+                  <span className="h-2 w-2 shrink-0 rounded-xs bg-amber-400" />
+                  <span className="truncate">Corridors</span>
+                </span>
+                <span className="text-[8.5px] text-slate-500 shrink-0">Ln</span>
+              </div>
+              <div className="flex items-center justify-between gap-1 rounded bg-[#172234]/60 px-1.5 py-1 sm:px-2">
+                <span className="flex items-center gap-1.5 truncate text-slate-300">
+                  <span className="h-2 w-2 shrink-0 rounded-xs bg-emerald-400" />
+                  <span className="truncate">Zones</span>
+                </span>
+                <span className="text-[8.5px] text-slate-500 shrink-0">Poly</span>
+              </div>
+            </div>
+          </div>
 
-      <div className={`relative flex-1 overflow-hidden rounded-lg border p-2 ${mapBg}`}>
-        <svg viewBox="0 0 340 155" className="h-full w-full max-h-[165px]">
-          <path
-            d="M 20 120 Q 100 50, 190 95 T 320 55"
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.12"
-            strokeWidth="1.5"
-          />
-          {measureOn && (
-            <>
-              <line
-                x1={GEO_CITIES[0].x}
-                y1={GEO_CITIES[0].y}
-                x2={GEO_CITIES[1].x}
-                y2={GEO_CITIES[1].y}
-                stroke="#2563EB"
-                strokeDasharray="4 3"
-                strokeWidth="1.8"
+          {/* Center MapLibre Canvas */}
+          <div className="relative col-span-7 bg-[#0b111b] sm:col-span-6">
+            {/* Measure Toolbar */}
+            <div className="absolute top-1.5 left-1.5 right-1.5 z-10 flex items-center justify-between gap-1 rounded border border-slate-700/80 bg-[#111927]/95 px-2 py-1 text-[8.5px] text-slate-200 sm:right-auto sm:top-2 sm:left-2 sm:text-[9px]">
+              <span className="inline-flex items-center gap-1 truncate">
+                <Ruler className="h-2.5 w-2.5 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+                Turf.js: 142.4 km
+              </span>
+              <span className="hidden text-[#38bdf8] sm:inline">Dark · Satellite</span>
+            </div>
+
+            <svg viewBox="0 0 260 150" className="h-full w-full">
+              <defs>
+                <pattern id="gis-home-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M 24 0 L 0 0 0 24"
+                    fill="none"
+                    stroke="rgba(148,163,184,0.08)"
+                    strokeWidth="1"
+                  />
+                </pattern>
+              </defs>
+              <rect width="260" height="150" fill="url(#gis-home-grid)" />
+              <path
+                d="M 15 110 C 60 80, 120 120, 180 75 T 250 45"
+                fill="none"
+                stroke="rgba(245,158,11,0.45)"
+                strokeWidth="1.4"
               />
-              <text
-                x="148"
-                y="96"
-                fill="#2563EB"
-                fontSize="8.5"
-                fontFamily="JetBrains Mono, monospace"
-                fontWeight="600"
-              >
-                ~142 km
+              <polygon
+                points="68,95 124,48 188,68 156,118"
+                fill="rgba(56,189,248,0.14)"
+                stroke="#38bdf8"
+                strokeWidth="1.4"
+              />
+              <circle cx="88" cy="76" r="4" fill="#38bdf8" stroke="#0b111b" strokeWidth="1.5" />
+              <circle cx="152" cy="102" r="3.5" fill="#38bdf8" stroke="#0b111b" strokeWidth="1.5" />
+              <circle cx="48" cy="46" r="3" fill="#38bdf8" />
+              <text x="95" y="74" fill="#f1f5f9" fontSize="8" fontFamily="Plus Jakarta Sans, sans-serif">
+                Banja Luka
               </text>
-            </>
-          )}
+              <text x="158" y="105" fill="#cbd5e1" fontSize="7.5" fontFamily="Plus Jakarta Sans, sans-serif">
+                Sarajevo
+              </text>
+            </svg>
 
-          {GEO_CITIES.map((city) => {
-            const active = city.name === selectedCity.name;
-            return (
-              <g
-                key={city.name}
-                onClick={() => setSelectedCity(city)}
-                className="cursor-pointer"
-              >
-                <circle
-                  cx={city.x}
-                  cy={city.y}
-                  r={active ? 7 : 5}
-                  fill={active ? '#2563EB' : '#64748B'}
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                />
-                <text
-                  x={city.x}
-                  y={city.y - 10}
-                  textAnchor="middle"
-                  fill="currentColor"
-                  fontSize="9"
-                  fontWeight={active ? '700' : '500'}
-                >
-                  {city.name}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
+            <div className="absolute right-1.5 bottom-1.5 rounded border border-slate-800 bg-[#111927]/90 px-1.5 py-0.5 font-mono text-[8px] text-slate-300 sm:text-[8.5px]">
+              44.7722, 17.1910
+            </div>
+          </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-700">
-        <span className="font-semibold text-slate-900">
-          {selectedCity.name} · {language === 'sr' ? selectedCity.roleSr : selectedCity.roleEn}
-        </span>
-        <span className="font-mono text-slate-500 tabular-nums">
-          {selectedCity.coords} · {language === 'sr' ? 'Nadm. vis.' : 'Elev'} {selectedCity.elevation}
-        </span>
+          {/* Right FeatureInspector */}
+          <div className="hidden border-l border-slate-800 bg-[#111927] p-2.5 text-[9.5px] sm:col-span-3 sm:block">
+            <p className="font-semibold text-slate-200">Feature Inspector</p>
+            <div className="mt-2 space-y-1 border-t border-slate-800 pt-2 text-slate-400">
+              <p className="font-medium text-slate-100">Banja Luka</p>
+              <p>Type: Point</p>
+              <p>Elev: 163 m</p>
+              <p>Pop: 185,042</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Attribute Table bar */}
+        <div className="flex h-6 shrink-0 items-center justify-between gap-2 border-t border-slate-800 bg-[#111927] px-2.5 font-mono text-[8.5px] text-slate-400 sm:px-3 sm:text-[9px]">
+          <span className="truncate">Attribute Table · Sort · Export GeoJSON</span>
+          <span className="shrink-0 text-[#38bdf8]">MapLibre</span>
+        </div>
       </div>
-    </div>
+    </BrowserChrome>
   );
 }
 
-function DHairInteractive() {
-  const { language } = useLanguage();
-  const [tab, setTab] = useState<'schedule' | 'formula' | 'checkout'>('schedule');
-
+function DHairWebsiteHomeScreen() {
   return (
-    <div className="flex h-full flex-col justify-between gap-2.5 rounded-lg bg-[#FAF7F2] p-3 text-[#221F1D] border border-[#E8DFD3]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8DFD3] pb-2">
-        <span className="font-semibold text-sm text-[#221F1D]">D&apos;Hair Studio</span>
-        <div className="flex items-center gap-1">
-          {(
-            [
-              { id: 'schedule', label: language === 'sr' ? 'Danas' : 'Today' },
-              { id: 'formula', label: language === 'sr' ? 'Formula boje' : 'Color Formula' },
-              { id: 'checkout', label: language === 'sr' ? 'Naplata' : 'Checkout' },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                tab === item.id
-                  ? 'bg-[#C4797F] text-white'
-                  : 'bg-white text-[#6E655F] hover:text-[#221F1D]'
-              }`}
+    <BrowserChrome url="dhairstudiobl · banja luka">
+      <div className="relative flex h-full flex-col overflow-hidden bg-[#FAF8F5] text-[#141416] select-none">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 to-[#E5D5BE]/60"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-8 top-6 h-56 w-56 rounded-full bg-[#C8A97E]/25 blur-2xl"
+        />
+
+        {/* Navbar */}
+        <div className="relative z-10 flex items-center justify-between gap-2 border-b border-[#141416]/8 bg-white/80 px-3 py-2 text-[10px] sm:px-4">
+          <span
+            style={{ fontFamily: 'Georgia, serif' }}
+            className="truncate text-xs font-semibold tracking-wide text-[#141416]"
+          >
+            D’Hair Studio BL
+          </span>
+          <div className="hidden sm:flex items-center gap-3 text-[9.5px] text-[#141416]/75">
+            <span>Početna</span>
+            <span>O nama</span>
+            <span>Usluge</span>
+            <span>Galerija</span>
+            <span>Kontakt</span>
+          </div>
+          <span className="shrink-0 rounded bg-[#141416] px-2 py-0.5 text-[9px] font-medium text-white">
+            Zakaži termin
+          </span>
+        </div>
+
+        {/* Hero body matching exact HairSalon Hero.jsx */}
+        <div className="relative z-10 flex flex-1 items-center px-4 py-3 sm:px-7 sm:py-4">
+          <div className="max-w-full sm:max-w-[78%]">
+            <p className="text-[8.5px] font-semibold tracking-[0.2em] uppercase text-[#8A6A3E] sm:text-[9px]">
+              D’Hair Studio BL · Banja Luka
+            </p>
+            <h4
+              style={{ fontFamily: 'Georgia, serif' }}
+              className="mt-1.5 text-lg font-normal leading-tight text-[#141416] sm:mt-2 sm:text-2xl"
             >
-              {item.label}
-            </button>
-          ))}
+              Ljepota počinje u detaljima.
+            </h4>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-[#141416]/80 sm:mt-2 sm:text-[10.5px]">
+              Mjesto gdje kosa dobija posebnu pažnju, a svaki stil svoju priču.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-3.5">
+              <span className="rounded bg-[#C8A97E] px-2.5 py-1 text-[9.5px] font-semibold text-[#141416] sm:px-3 sm:py-1.5 sm:text-[10px]">
+                Zakaži termin
+              </span>
+              <span className="rounded border border-[#141416]/30 bg-white/70 px-2.5 py-1 text-[9.5px] font-medium text-[#141416] sm:px-3 sm:py-1.5 sm:text-[10px]">
+                Istraži salon
+              </span>
+            </div>
+          </div>
         </div>
       </div>
+    </BrowserChrome>
+  );
+}
 
-      {tab === 'schedule' && (
-        <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between rounded-lg bg-white p-2.5 border border-[#EDE6DC]">
-            <div>
-              <p className="font-semibold">
-                {language === 'sr' ? '10:00 · Balayage i feniranje' : '10:00 · Balayage & Styling'}
-              </p>
-              <p className="text-[11px] text-[#6E655F]">
-                {language === 'sr' ? 'Status: Potvrđeno · 120 min' : 'Status: Confirmed · 120 min'}
-              </p>
-            </div>
-            <span className="text-[11px] font-medium text-[#B5915B]">Web + Android Sync</span>
+function DHairAppHomeScreen() {
+  return (
+    <div className="flex h-full w-full flex-col bg-[#FAF7F2] text-[#221F1D] select-none">
+      {/* Top App Bar */}
+      <div className="flex items-center justify-between gap-2 border-b border-[#221F1D]/8 bg-white px-3 py-2 sm:px-4 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F9EBEC] text-[#C4797F]">
+            <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
           </div>
-          <div className="flex items-center justify-between rounded-lg bg-white p-2.5 border border-[#EDE6DC]">
-            <div>
-              <p className="font-semibold">
-                {language === 'sr' ? '13:30 · Farbanje izrastka' : '13:30 · Color Touch-Up'}
+          <div className="min-w-0">
+            <p
+              style={{ fontFamily: 'Georgia, serif' }}
+              className="truncate text-xs font-semibold leading-none sm:text-sm"
+            >
+              D&apos;Hair Studio
+            </p>
+            <p className="mt-0.5 truncate text-[9px] text-[#6E655F] sm:text-[9.5px]">
+              Salon Manager · Banja Luka
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#C4797F] px-2 py-1 text-[9.5px] font-semibold text-white whitespace-nowrap sm:px-2.5 sm:text-[10px]">
+          <Plus className="h-3 w-3" aria-hidden="true" />
+          Novi termin
+        </span>
+      </div>
+
+      {/* Today Screen content */}
+      <div className="flex-1 space-y-2 overflow-hidden p-3 sm:p-3.5">
+        <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[10.5px]">
+          <span className="font-semibold text-[#221F1D]">Današnji raspored</span>
+          <span className="shrink-0 rounded bg-[#F7F1E4] px-2 py-0.5 text-[9px] font-medium text-[#8B6A37]">
+            Salon otvoren
+          </span>
+        </div>
+
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#221F1D]/8 bg-white p-2 shadow-2xs sm:p-2.5">
+            <div className="min-w-0">
+              <p className="truncate text-[10.5px] font-semibold sm:text-[11px]">
+                09:30 · Balayage i feniranje
               </p>
-              <p className="text-[11px] text-[#6E655F]">
-                {language === 'sr' ? 'Podsjetnik: Viber · 90 min' : 'Reminder channel: Viber · 90 min'}
+              <p className="truncate text-[9px] text-[#6E655F] sm:text-[9.5px]">
+                120 min · Formula 8.1
               </p>
             </div>
-            <span className="text-[11px] font-medium text-[#C4797F]">
-              {language === 'sr' ? 'Zakazano' : 'Scheduled'}
+            <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[8.5px] font-semibold text-emerald-700 sm:px-2 sm:text-[9px]">
+              Potvrđeno
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#221F1D]/8 bg-white p-2 shadow-2xs sm:p-2.5">
+            <div className="min-w-0">
+              <p className="truncate text-[10.5px] font-semibold sm:text-[11px]">
+                12:00 · Šišanje i njega kose
+              </p>
+              <p className="truncate text-[9px] text-[#6E655F] sm:text-[9.5px]">
+                60 min · Podsjetnik Viber
+              </p>
+            </div>
+            <span className="shrink-0 rounded-md bg-[#F9EBEC] px-1.5 py-0.5 text-[8.5px] font-semibold text-[#A3545B] sm:px-2 sm:text-[9px]">
+              Zakazano
             </span>
           </div>
         </div>
-      )}
+      </div>
 
-      {tab === 'formula' && (
-        <div className="rounded-lg bg-white p-3 border border-[#EDE6DC] text-xs space-y-1.5">
-          <p className="font-semibold text-[#221F1D]">
-            {language === 'sr' ? 'Primjer evidencije tretmana' : 'Sample Treatment Record'}
-          </p>
-          <p className="text-[#6E655F]">
-            {language === 'sr'
-              ? 'Šifra boje: 8.1 Pepeljasto plava · Omjer 1:1.5'
-              : 'Color Code: 8.1 Ash Blonde · Ratio 1:1.5'}
-          </p>
-          <p className="text-[#6E655F]">
-            {language === 'sr'
-              ? 'Hidrogen: 6% (20 Vol) · Vrijeme: 35 min'
-              : 'Developer: 6% (20 Vol) · Time: 35 min'}
-          </p>
-        </div>
-      )}
-
-      {tab === 'checkout' && (
-        <div className="rounded-lg bg-white p-3 border border-[#EDE6DC] text-xs space-y-1.5">
-          <p className="font-semibold text-[#221F1D]">
-            {language === 'sr' ? 'Naplata i praćenje zaliha' : 'Payment & Inventory Tracking'}
-          </p>
-          <p className="text-[#6E655F]">
-            {language === 'sr'
-              ? 'Podrška za gotovinu, karticu, djelimična plaćanja i automatski otpis utrošenih materijala u Firestore bazi.'
-              : 'Supports Cash / Card, partial payments, and automatic dye stock deduction in Firestore.'}
-          </p>
-        </div>
-      )}
-
-      <p className="text-[11px] text-[#6E655F]">
-        {language === 'sr'
-          ? 'Interaktivni pregled · React PWA + Kotlin Jetpack Compose'
-          : 'Interactive UI preview · React PWA + Kotlin Jetpack Compose'}
-      </p>
+      {/* Bottom Tab Navigation */}
+      <div className="grid grid-cols-4 border-t border-[#221F1D]/8 bg-white py-1.5 text-center text-[9px] font-medium text-[#6E655F] sm:text-[9.5px]">
+        <span className="flex flex-col items-center gap-0.5 font-semibold text-[#C4797F]">
+          <Sparkles className="h-3 w-3" aria-hidden="true" />
+          Danas
+        </span>
+        <span className="flex flex-col items-center gap-0.5">
+          <CalendarDays className="h-3 w-3" aria-hidden="true" />
+          Kalendar
+        </span>
+        <span className="flex flex-col items-center gap-0.5">
+          <Users className="h-3 w-3" aria-hidden="true" />
+          Klijenti
+        </span>
+        <span className="flex flex-col items-center gap-0.5">
+          <Smartphone className="h-3 w-3" aria-hidden="true" />
+          Više
+        </span>
+      </div>
     </div>
   );
 }
 
-function MakiBabyInteractive() {
-  const { language } = useLanguage();
-  const [role, setRole] = useState<'camera' | 'parent' | 'tv'>('parent');
-  const [audioWatch, setAudioWatch] = useState(true);
-  const [nightVision, setNightVision] = useState(false);
-  const [lullaby, setLullaby] = useState(false);
-
+function MakiBabyHomeScreen() {
   return (
-    <div className="flex h-full flex-col justify-between gap-2.5 rounded-lg bg-[#091930] p-3 text-slate-100">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-2">
-        <span className="text-xs font-semibold text-blue-200">MakiBaby-Cam</span>
-        <div className="flex items-center gap-1">
-          {(
-            [
-              { id: 'camera', label: language === 'sr' ? 'Kamera' : 'Camera' },
-              { id: 'parent', label: language === 'sr' ? 'Roditelj' : 'Parent Mobile' },
-              { id: 'tv', label: 'Android TV' },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setRole(item.id)}
-              className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
-                role === item.id
-                  ? 'bg-[#2563EB] text-white'
-                  : 'bg-slate-800/80 text-slate-300 hover:text-white'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#091930] p-3.5 text-[#F5F8FD] select-none sm:p-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[#6FA6FF]/20 blur-2xl"
+      />
 
-      <div className="flex-1 rounded-lg border border-slate-700/80 bg-[#0F2342] p-3 text-xs flex flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <span className="font-semibold text-white">
-            {role === 'camera' &&
-              (language === 'sr'
-                ? 'Servis kamere u pozadini'
-                : 'Baby Camera Foreground Service')}
-            {role === 'parent' &&
-              (language === 'sr' ? 'Roditeljski WebRTC nadzor' : 'Parent WebRTC Monitor')}
-            {role === 'tv' &&
-              (language === 'sr'
-                ? 'Android TV / Cast prijemnik'
-                : 'Android TV / Cast Receiver')}
-          </span>
-          <span className="text-[11px] font-mono text-blue-300">QR · WebRTC</span>
+      <div className="relative z-10">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#13294B] text-[#A8C7FA] ring-1 ring-white/15 sm:h-10 sm:w-10">
+            <Camera className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <h4 className="truncate text-sm font-bold tracking-wide text-white sm:text-base">
+              MAKIBABY SLEEP
+            </h4>
+            <p className="truncate text-[10px] text-[#A8C7FA] sm:text-[10.5px]">
+              Bezbednost i miran san vašeg mališana.
+            </p>
+          </div>
         </div>
 
-        <p className="my-2 text-[11px] text-slate-300">
-          {role === 'camera' &&
-            (language === 'sr'
-              ? 'Prenosi sliku i zvuk uživo dok rade AudioSoundDetector, MotionDetector i NightVisionProcessor.'
-              : 'Streams live video/audio while running AudioSoundDetector, MotionDetector, and NightVisionProcessor.')}
-          {role === 'parent' &&
-            (language === 'sr'
-              ? 'Prima prenos uživo, obavještenja za zvuk/pokret i istoriju spavanja iz Room baze.'
-              : 'Receives live stream, real-time sound/motion notifications, and Room sleep session history.')}
-          {role === 'tv' &&
-            (language === 'sr'
-              ? 'Prikazuje prenos kamere preko cijelog ekrana na Android TV uređaju ili Cast prijemniku.'
-              : 'Displays full-screen nursery monitor stream on Android TV flavor or Cast receiver.')}
+        <p className="mt-2.5 line-clamp-3 text-[9.5px] leading-relaxed text-[#CBD7EA] sm:mt-3 sm:text-[10px]">
+          Pratite bebu uživo sa drugog telefona ili Android TV-a — kod kuće i u pokretu. Bez dodatnih lozinki, bez reklama i bez pretplata.
         </p>
-
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setAudioWatch((p) => !p)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] ${
-              audioWatch ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300'
-            }`}
-          >
-            <Volume2 className="h-3 w-3" aria-hidden="true" />
-            <span>
-              {language === 'sr'
-                ? `Zvuk: ${audioWatch ? 'Uklj.' : 'Isklj.'}`
-                : `Audio Alert: ${audioWatch ? 'On' : 'Off'}`}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setNightVision((p) => !p)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] ${
-              nightVision ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300'
-            }`}
-          >
-            <Moon className="h-3 w-3" aria-hidden="true" />
-            <span>
-              {language === 'sr'
-                ? `Noćni vid: ${nightVision ? 'Uklj.' : 'Isklj.'}`
-                : `Night Vision: ${nightVision ? 'On' : 'Off'}`}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setLullaby((p) => !p)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] ${
-              lullaby ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300'
-            }`}
-          >
-            <Music className="h-3 w-3" aria-hidden="true" />
-            <span>
-              {language === 'sr'
-                ? `Uspavanka: ${lullaby ? 'Svira' : 'Isklj.'}`
-                : `Lullaby: ${lullaby ? 'Playing' : 'Off'}`}
-            </span>
-          </button>
-        </div>
       </div>
 
-      <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-        <Monitor className="h-3.5 w-3.5 text-blue-300" aria-hidden="true" />
-        <span>
-          {language === 'sr'
-            ? 'WebSocket signalizacija + Kotlin Mobile & TV'
-            : 'WebSocket Signaling + Kotlin Mobile & TV'}
-        </span>
+      <div className="relative z-10 grid grid-cols-2 gap-2 pt-2.5 sm:gap-2.5 sm:pt-3">
+        <div className="rounded-xl border border-white/15 bg-[#102546] p-2.5 sm:p-3">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-white sm:text-[11px]">
+            <Camera className="h-3.5 w-3.5 shrink-0 text-[#6FA6FF]" aria-hidden="true" />
+            <span className="truncate">Dečija kamera</span>
+          </div>
+          <p className="mt-1 text-[9px] text-[#CBD7EA] sm:text-[9.5px]">
+            WebRTC video, zvuk i pokret
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#6FA6FF]/35 bg-[#16325C] p-2.5 sm:p-3">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-white sm:text-[11px]">
+            <QrCode className="h-3.5 w-3.5 shrink-0 text-[#A8C7FA]" aria-hidden="true" />
+            <span className="truncate">Roditeljski nadzor</span>
+          </div>
+          <p className="mt-1 text-[9px] text-[#CBD7EA] sm:text-[9.5px]">
+            QR povezivanje i TV prikaz
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
-const WEATHER_SAMPLE = {
-  'Banja Luka': { country: 'BA', temps: ['18°', '19°', '16°', '15°', '20°'] },
-  Sarajevo: { country: 'BA', temps: ['15°', '16°', '13°', '14°', '17°'] },
-  Zagreb: { country: 'HR', temps: ['17°', '18°', '17°', '16°', '19°'] },
-  Beograd: { country: 'RS', temps: ['19°', '20°', '18°', '17°', '21°'] },
-};
-
-function WeatherInteractive() {
-  const { language } = useLanguage();
-  const [city, setCity] = useState<keyof typeof WEATHER_SAMPLE>('Banja Luka');
-  const current = WEATHER_SAMPLE[city];
-  const labels =
-    language === 'sr' ? ['DANAS', 'UTO', 'SRI', 'ČET', 'PET'] : ['TODAY', 'TUE', 'WED', 'THU', 'FRI'];
-
+function WeatherHomeScreen() {
   return (
-    <div className="flex h-full flex-col justify-between rounded-lg bg-gradient-to-b from-[#1D4ED8] via-[#2563EB] to-[#CA8A04]/85 p-3.5 text-white">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-bold">
-            {city}, {current.country}
-          </p>
-          <p className="text-[11px] text-blue-100">
-            {language === 'sr'
-              ? 'Čisti JS · OpenWeatherMap prikaz'
-              : 'Vanilla JS · OpenWeatherMap Preview'}
-          </p>
+    <BrowserChrome url="weather-by-darkomarceta">
+      <div className="relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1D4E89] via-[#2B6CB0] to-[#B78B28] p-3 text-white select-none sm:p-4">
+        {/* Top Row: Clock + City */}
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="font-mono text-sm font-semibold leading-none tabular-nums sm:text-base">
+              14:32:08
+            </p>
+            <p className="mt-1 text-[8.5px] text-blue-100 sm:text-[9.5px]">
+              Petak, 11 Decembar 2026
+            </p>
+          </div>
+
+          <div className="text-right shrink-0">
+            <p className="inline-flex items-center gap-1 text-xs font-bold sm:text-sm">
+              <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              Banja Luka, BA
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-1">
-          {(Object.keys(WEATHER_SAMPLE) as Array<keyof typeof WEATHER_SAMPLE>).map((name) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setCity(name)}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                city === name
-                  ? 'bg-white text-slate-900'
-                  : 'bg-white/20 text-white hover:bg-white/30'
-              }`}
+        {/* Searchbar matching index.html */}
+        <div className="mx-auto flex w-full max-w-full items-center gap-1.5 sm:max-w-xs">
+          <div className="flex-1 truncate rounded-full bg-white/90 px-2.5 py-1 text-[9.5px] text-slate-600 sm:px-3 sm:text-[10px]">
+            Banja Luka
+          </div>
+          <span className="shrink-0 rounded-full bg-[#465366] px-2.5 py-1 text-[9.5px] font-medium text-white sm:px-3 sm:text-[10px]">
+            Search
+          </span>
+        </div>
+
+        {/* 5-day weatherbar matching index.html */}
+        <div className="grid grid-cols-5 gap-1 sm:gap-1.5">
+          {[
+            { label: 'TODAY', temp: '18°', Icon: Sun },
+            { label: 'MON', temp: '19°', Icon: CloudSun },
+            { label: 'TUE', temp: '16°', Icon: Sun },
+            { label: 'WED', temp: '15°', Icon: CloudSun },
+            { label: 'THU', temp: '20°', Icon: Sun },
+          ].map(({ label, temp, Icon }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center justify-between rounded-lg border border-white/15 bg-slate-900/35 px-1 py-1.5 backdrop-blur-xs sm:px-1.5 sm:py-2"
             >
-              {name}
-            </button>
+              <span className="rounded-full bg-[#465366] px-1 py-0.5 text-[7px] font-semibold sm:px-2 sm:text-[8.5px]">
+                {label}
+              </span>
+              <Icon className="my-1 h-3.5 w-3.5 text-amber-200 sm:my-1.5 sm:h-4 sm:w-4" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-bold tabular-nums sm:text-xs">
+                {temp}
+              </span>
+            </div>
           ))}
         </div>
-      </div>
 
-      <div className="grid grid-cols-5 gap-1.5 pt-3">
-        {labels.map((day, idx) => (
-          <div
-            key={day}
-            className="flex flex-col items-center justify-between rounded-lg bg-white/15 p-2 text-center backdrop-blur-sm"
-          >
-            <span className="text-[10px] font-semibold text-blue-50">{day}</span>
-            <Sun className="my-1.5 h-4 w-4 text-amber-200" aria-hidden="true" />
-            <span className="font-mono text-sm font-bold tabular-nums">
-              {current.temps[idx]}
-            </span>
-          </div>
-        ))}
+        <p className="text-center text-[8px] text-white/80 sm:text-[8.5px]">
+          Created By Darko Marceta 2023.
+        </p>
       </div>
-    </div>
+    </BrowserChrome>
   );
 }
 
-function GrijanjeInteractive() {
-  const { language } = useLanguage();
-  const [powerKw, setPowerKw] = useState('5.0');
-  const [priceMwh, setPriceMwh] = useState('155');
-
-  const kw = Math.max(0, parseFloat(powerKw.replace(',', '.')) || 0);
-  const price = Math.max(0, parseFloat(priceMwh.replace(',', '.')) || 0);
-  const hourly = (kw / 1000) * price;
-  const daily = hourly * 24;
-
+function GrijanjeHomeScreen() {
   return (
-    <div className="flex h-full flex-col justify-between gap-2.5 rounded-lg bg-[#E8EEF0] p-3 text-[#12262B]">
-      <div className="rounded-xl bg-[#0F6E6E] p-3 text-white">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            <p className="text-[11px] text-teal-100">
-              {language === 'sr' ? 'Potrošnja po satu' : 'Hourly cost'}
-            </p>
-            <p className="font-mono text-2xl font-bold tabular-nums">
-              {hourly.toFixed(2).replace('.', ',')} <span className="text-sm font-medium">KM / h</span>
-            </p>
+    <div className="flex h-full w-full items-center justify-center bg-[#E8EEF0] p-3 text-[#12262B] select-none sm:p-4">
+      <div className="w-full max-w-[290px] space-y-2 sm:space-y-2.5">
+        <h4 className="text-sm font-bold tracking-tight text-[#12262B]">
+          Cijena grijanja
+        </h4>
+
+        <div className="rounded-2xl bg-[#0F6E6E] p-3 text-white shadow-xs sm:p-3.5">
+          <p className="text-[10px] text-white/85">Potrošnja po satu</p>
+          <div className="mt-0.5 flex items-baseline gap-1.5">
+            <span className="font-mono text-2xl font-extrabold tabular-nums">0,00</span>
+            <span className="text-xs font-semibold">KM / h</span>
           </div>
-          <div className="text-right">
-            <p className="text-[11px] text-teal-100">
-              {language === 'sr' ? 'Za 24 sata' : '24-hour total'}
-            </p>
-            <p className="font-mono text-sm font-semibold tabular-nums">
-              {daily.toFixed(2).replace('.', ',')} KM
-            </p>
+          <div className="mt-2 flex items-center justify-between border-t border-white/25 pt-1.5 text-[10px]">
+            <span>Za 24 sata</span>
+            <strong className="font-mono tabular-nums">0,00 KM</strong>
           </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <label className="rounded-lg border border-[#C9D6DA] bg-white p-2 text-xs">
-          <span className="block text-[10px] text-[#5B6F75]">
-            {language === 'sr' ? 'Snaga (kW)' : 'Power (kW)'}
-          </span>
-          <input
-            type="number"
-            step="0.5"
-            min="0"
-            value={powerKw}
-            onChange={(e) => setPowerKw(e.target.value)}
-            className="mt-0.5 w-full bg-transparent font-mono text-sm font-bold text-[#12262B] focus:outline-none tabular-nums"
-          />
-        </label>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-[#C9D6DA] bg-white px-2.5 py-1.5 sm:py-2">
+            <p className="truncate text-[9px] text-[#5B6F75]">Snaga s kalorimetra</p>
+            <div className="mt-0.5 flex items-baseline justify-between font-mono text-sm font-bold tabular-nums">
+              <span className="text-[#5B6F75]/60">0</span>
+              <span className="text-[10px] font-semibold text-[#5B6F75]">kW</span>
+            </div>
+          </div>
 
-        <label className="rounded-lg border border-[#C9D6DA] bg-white p-2 text-xs">
-          <span className="block text-[10px] text-[#5B6F75]">
-            {language === 'sr' ? 'Cijena 1 MWh (KM)' : '1 MWh price (KM)'}
-          </span>
-          <input
-            type="number"
-            step="1"
-            min="0"
-            value={priceMwh}
-            onChange={(e) => setPriceMwh(e.target.value)}
-            className="mt-0.5 w-full bg-transparent font-mono text-sm font-bold text-[#12262B] focus:outline-none tabular-nums"
-          />
-        </label>
+          <div className="rounded-xl border border-[#C9D6DA] bg-white px-2.5 py-1.5 sm:py-2">
+            <p className="truncate text-[9px] text-[#5B6F75]">Cijena 1 MWh</p>
+            <div className="mt-0.5 flex items-baseline justify-between font-mono text-sm font-bold tabular-nums">
+              <span>155</span>
+              <span className="text-[10px] font-semibold text-[#5B6F75]">KM</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

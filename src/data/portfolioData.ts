@@ -168,7 +168,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       kicker: 'Odabrani radovi',
       heading: 'Istaknuti projekti',
       subtitle:
-        'Pregledajte vizuelne prikaze mojih web aplikacija i servisa — ili prebacite bilo koju karticu u interaktivni demo režim direktno u pretraživaču.',
+        'Pregled početnih ekrana mojih web aplikacija, web sajtova i mobilnih servisa sa direktnim uvidom u funkcionalnosti i kod.',
       filters: [
         { id: 'all', label: 'Svi projekti' },
         { id: 'gis', label: 'GIS i mape' },
@@ -295,6 +295,40 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         previewImage: '/src/assets/images/dhair_studio_preview_1796996762770.jpg',
         previewAlt:
           "Prikaz D'Hair Studio web i Android aplikacije za zakazivanje termina na tabletu i telefonu u toplim krem i zlatnim tonovima",
+      },
+      {
+        id: 'dhair-website',
+        title: 'D’Hair Studio BL — Web sajt',
+        subtitle: 'Prezentacioni i booking web sajt za frizerski salon',
+        category: 'web-mobile',
+        status: 'Web sajt za klijenta',
+        description:
+          'Moderan, responzivan web sajt izrađen za frizerski salon D’Hair Studio BL u Banjoj Luci. Sadrži editorijalni prikaz usluga i galerije, interaktivni odabir tretmana sa direktnim prelaskom na zakazivanje termina putem WhatsApp-a i SEO strukturisane podatke.',
+        problemSolved:
+          'Pruža salonu prepoznatljivo online prisustvo i jednostavan put od pregleda usluga do slanja pripremljenog upita za termin direktno sa mobilnog telefona ili računara.',
+        technologies: [
+          'React',
+          'Vite',
+          'Tailwind CSS',
+          'JavaScript (ES6+)',
+          'Lucide React',
+          'Schema.org JSON-LD',
+        ],
+        architectureHighlights: [
+          'Modularna React arhitektura podijeljena na jasne sekcije (Hero, About, Services, Gallery, Appointment, Contact).',
+          'Povezan tok između kataloga usluga i forme za zakazivanje koji automatski popunjava izabrani tretman i glatko skroluje do rezervacije.',
+          'Prilagođeni useReveal hook zasnovan na IntersectionObserver API-ju za suptilne animacije pojavljivanja.',
+          'Kompletna SEO optimizacija sa OpenGraph meta podacima i Schema.org HairSalon JSON-LD šemom.',
+        ],
+        implementedFeatures: [
+          'Katalog frizerskih usluga (Balayage i babylights, šišanje i feniranje, njega kose, svečane frizure) sa direktnim izborom za zakazivanje.',
+          'Interaktivna forma za zakazivanje termina sa formatiranjem datuma, generisanjem WhatsApp poruke i opcijom kopiranja u međuspremnik.',
+          'Galerija radova i sekcija kontakta sa integrisanim linkovima za lokaciju salona i društvene mreže.',
+        ],
+        githubUrl: 'https://github.com/darkomarceta91/DhairStudio-Website',
+        previewImage: '/src/assets/images/dhair_website_preview_1797006201358.jpg',
+        previewAlt:
+          'Prikaz D’Hair Studio BL web sajta na desktop ekranu u bijelim, krem i zlatnim tonovima sa naslovnom sekcijom i karticama usluga',
       },
       {
         id: 'makibaby-cam',
@@ -547,7 +581,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       kicker: 'Selected Work',
       heading: 'Featured Projects',
       subtitle:
-        'Explore visual showcases of my web applications and mobile services—or switch any card to an interactive preview directly in the browser.',
+        'Initial-screen previews of my web applications, websites, and mobile services with verified architecture and source repositories.',
       filters: [
         { id: 'all', label: 'All Projects' },
         { id: 'gis', label: 'GIS & Mapping' },
@@ -674,6 +708,40 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         previewImage: '/src/assets/images/dhair_studio_preview_1796996762770.jpg',
         previewAlt:
           "D'Hair Studio web and Android salon booking interface displayed on a tablet and smartphone in warm ivory, blush, and gold tones",
+      },
+      {
+        id: 'dhair-website',
+        title: 'D’Hair Studio BL — Salon Website',
+        subtitle: 'Editorial Salon Showcase & Booking Website',
+        category: 'web-mobile',
+        status: 'Client Website',
+        description:
+          'A responsive editorial website crafted for the D’Hair Studio BL hair salon in Banja Luka. Features curated hair services and gallery sections, an interactive service-to-booking workflow via WhatsApp, and HairSalon SEO structured data.',
+        problemSolved:
+          'Gives the salon a polished online presence with a frictionless path from browsing treatments to sending a pre-filled appointment request.',
+        technologies: [
+          'React',
+          'Vite',
+          'Tailwind CSS',
+          'JavaScript (ES6+)',
+          'Lucide React',
+          'Schema.org JSON-LD',
+        ],
+        architectureHighlights: [
+          'Modular React structure organized by page sections (Hero, About, Services, Gallery, Appointment, Contact).',
+          'Connected service-to-appointment state flow that pre-fills the selected treatment and scrolls smoothly to the booking form.',
+          'Custom IntersectionObserver-based useReveal hook for subtle scroll entrance transitions.',
+          'Complete SEO metadata including OpenGraph tags and Schema.org HairSalon JSON-LD structured data.',
+        ],
+        implementedFeatures: [
+          'Curated hair service catalog (Balayage & babylights, cut & blowout, care rituals, bridal updos) linked directly to booking.',
+          'Interactive appointment request form generating formatted WhatsApp booking messages with clipboard copy fallback.',
+          'Visual gallery, salon story section, and direct contact & map directions integration.',
+        ],
+        githubUrl: 'https://github.com/darkomarceta91/DhairStudio-Website',
+        previewImage: '/src/assets/images/dhair_website_preview_1797006201358.jpg',
+        previewAlt:
+          'D’Hair Studio BL hair salon website displayed on a desktop screen in crisp white, cream, and gold tones with service cards',
       },
       {
         id: 'makibaby-cam',

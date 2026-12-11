@@ -25,11 +25,49 @@ export function Hero({ onSelectProject }: HeroProps) {
   const content = PORTFOLIO_CONTENT[language];
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expertiseIndex, setExpertiseIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
+  const expertiseHighlights =
+    language === 'sr'
+      ? [
+          'React & TypeScript · Modularna arhitektura',
+          'Web GIS · MapLibre GL & Turf.js analize',
+          'Android & Mobile · Kotlin & Jetpack Compose',
+          'PWA & Firebase · Real-time sinhronizacija',
+          'UI/UX · Čist i responzivan interfejs',
+        ]
+      : [
+          'React & TypeScript · Modular Architecture',
+          'Web GIS · MapLibre GL & Turf.js Analytics',
+          'Android & Mobile · Kotlin & Jetpack Compose',
+          'PWA & Firebase · Real-Time Sync',
+          'UI/UX · Crisp Responsive Interfaces',
+        ];
+
+  const expertiseTicker = [
+    'React',
+    'TypeScript',
+    'Web GIS',
+    'MapLibre GL',
+    'Turf.js',
+    'Tailwind CSS',
+    'Kotlin',
+    'Firebase',
+    'PWA',
+    'GeoJSON',
+  ];
+
   const showcaseProjects = content.projects.slice(0, 4);
   const currentProject = showcaseProjects[activeIndex] || content.projects[0];
+
+  useEffect(() => {
+    const expertiseTimer = window.setInterval(() => {
+      setExpertiseIndex((prev) => (prev + 1) % expertiseHighlights.length);
+    }, 2800);
+    return () => window.clearInterval(expertiseTimer);
+  }, [expertiseHighlights.length]);
 
   useEffect(() => {
     if (isPaused) return;
@@ -149,6 +187,94 @@ export function Hero({ onSelectProject }: HeroProps) {
 
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
+            <HeroEnter delay={0.05} y={16} className="mb-6 sm:mb-7">
+              <div className="relative w-full max-w-lg">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#2563EB]/20 via-[#38BDF8]/25 to-[#6366F1]/20 opacity-80 blur-lg"
+                />
+
+                <div className="hero-glow-border relative rounded-2xl bg-slate-200/80 shadow-[0_14px_38px_-12px_rgba(37,99,235,0.25)]">
+                  <div className="relative z-10 overflow-hidden rounded-[14px] bg-white/95 backdrop-blur-xs">
+                    <div className="flex items-center gap-4 p-3 sm:gap-5 sm:p-3.5">
+                      <div className="hero-portrait-ring relative shrink-0 rounded-xl bg-slate-800 shadow-[0_0_24px_-4px_rgba(37,99,235,0.45)]">
+                        <div className="relative z-10 h-28 w-24 overflow-hidden rounded-[10px] bg-[#1E242B] sm:h-40 sm:w-32">
+                          <img
+                            src={`${import.meta.env.BASE_URL}assets/aistudio/Polished_Navy_Suit_Portrait_6d38caf8.png`}
+                            alt={content.personal.name}
+                            className="h-full w-full object-cover object-[50%_15%]"
+                            loading="eager"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display text-base font-bold tracking-tight text-slate-900 sm:text-xl">
+                          {content.personal.name}
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-[#2563EB] sm:text-sm">
+                          {language === 'sr'
+                            ? 'Frontend Developer · Dipl. inž. geodezije'
+                            : 'Frontend Developer · Geodesy Graduate'}
+                        </p>
+                        <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-500">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                          <span className="truncate">{content.personal.location}</span>
+                        </p>
+
+                        <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-blue-100/90 bg-blue-50/70 px-2.5 py-1.5 sm:mt-3">
+                          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2563EB]" />
+                          </span>
+                          <div className="min-w-0 flex-1 overflow-hidden">
+                            <AnimatePresence mode="wait">
+                              <motion.p
+                                key={expertiseHighlights[expertiseIndex]}
+                                initial={{ opacity: 0, y: 6 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -6 }}
+                                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                                className="truncate font-mono text-[11px] font-medium text-slate-800 sm:text-xs"
+                              >
+                                {expertiseHighlights[expertiseIndex]}
+                              </motion.p>
+                            </AnimatePresence>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="marquee-wrapper relative border-t border-slate-100 bg-slate-50/85 py-1.5 overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-slate-50 to-transparent"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-slate-50 to-transparent"
+                      />
+                      <div className="animate-marquee-fast items-center">
+                        {[0, 1].map((dup) => (
+                          <div key={dup} className="flex shrink-0 items-center">
+                            {expertiseTicker.map((skill) => (
+                              <span
+                                key={`${dup}-${skill}`}
+                                className="inline-flex items-center gap-2 px-2.5 font-mono text-[10.5px] font-medium tracking-wide text-slate-600 whitespace-nowrap"
+                              >
+                                <span className="h-1 w-1 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </HeroEnter>
+
             <HeroEnter delay={0.08} y={20}>
               <h1 className="max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                 {content.personal.heroHeading}
